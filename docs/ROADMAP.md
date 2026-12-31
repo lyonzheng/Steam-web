@@ -12,7 +12,8 @@ Follow [AGENTS.md](../AGENTS.md) for architecture, security, costs and implement
 - [x] Python unit tests and JavaScript connector assertions pass locally.
 - [ ] Run the mocked Chromium smoke test (browser executable unavailable in the development environment).
 - [ ] Verify owner-supplied backend configuration and two-account RLS isolation.
-- [ ] Build/test the packaged Windows executable and verify Windows/iPhone browser discovery.
+- [x] GitHub Actions Windows executable build and artifact upload succeeded (run 53023060635); Windows unit tests passed.
+- [ ] Test the packaged executable on a real Windows PC and verify Windows/iPhone discovery.
 - [ ] Add approved, reversible visible Windows sign-in startup and installer; securely handle session persistence.
 - [ ] Review and implement separate device approval/revocation before future control features.
 
