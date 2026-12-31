@@ -6,7 +6,8 @@ Follow [AGENTS.md](AGENTS.md) for architecture, security, costs and implementati
 - [ ] Browser-verify implemented library, covers, search, filters, sorting, details and favorites.
 - [ ] Show honest disconnected/demo status; verify GitHub Pages deployment.
 
-## V0.2 — Windows connector
+## V0.2 — Windows connector (loopback foundation implemented; untested)
+- [ ] Verify loopback startup, console pairing, authenticated status and disconnect on Windows.
 - [ ] Implement authorized local host service, pairing and online/offline status.
 - [ ] Validate browser HTTPS and local-network compatibility.
 

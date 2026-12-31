@@ -1,0 +1,11 @@
+'use strict';
+(()=>{
+const connect=document.getElementById('connect-host'),disconnect=document.getElementById('disconnect-host'),info=document.getElementById('host-info'),status=document.querySelector('.status');
+let token=null,timer=null,busy=false;
+const local=location.origin==='http://127.0.0.1:8765';
+function reset(message){token=null;clearTimeout(timer);status.textContent='● Host disconnected';info.textContent=message;connect.hidden=false;disconnect.hidden=true;}
+async function api(path,body){const headers={};if(token)headers.Authorization='Bearer '+token;if(body!==undefined)headers['Content-Type']='application/json';const res=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(5000)});if(!res.ok)throw Error('Request failed: '+res.status);return res.json();}
+async function poll(){const current=token;if(!current)return;try{const s=await api('status');if(token!==current)return;status.textContent='● Host connected';info.textContent='CPU '+s.cpu_percent+'% · RAM '+s.ram_percent+'% · Steam '+(s.steam.running?'running':s.steam.installed?'installed':'not detected');timer=setTimeout(poll,3000);}catch{if(token===current)reset('Host unreachable or session expired. Restart host to pair again.');}}
+connect.addEventListener('click',async()=>{if(!local){info.textContent='Run host/start.bat on your PC and open the local dashboard.';return;}if(busy)return;const code=prompt('Enter the pairing code shown in the local host console');if(!code)return;busy=true;try{token=(await api('pair',{code:code.trim()})).token;connect.hidden=true;disconnect.hidden=false;await poll();}catch{reset('Pairing failed. Check code or restart host.');}finally{busy=false;}});
+disconnect.addEventListener('click',async()=>{try{await api('disconnect',{});reset('Disconnected. Restart host to pair again.');}catch{reset('Local session cleared; server revocation not confirmed. Stop host to revoke.');}});
+})();
