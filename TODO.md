@@ -2,8 +2,8 @@
 
 Follow [AGENTS.md](AGENTS.md) for architecture, security, costs and implementation rules.
 
-## V0.1 — Static library (scaffold exists)
-- [ ] Complete Steam-style library, covers, search, filters, sorting, details and favorites.
+## V0.1 — Static library (implemented; verification pending)
+- [ ] Browser-verify implemented library, covers, search, filters, sorting, details and favorites.
 - [ ] Show honest disconnected/demo status; verify GitHub Pages deployment.
 
 ## V0.2 — Windows connector

@@ -1,27 +1,34 @@
 # Roadmap
 
-## v0.1 — static frontend scaffold (current)
-- [x] Mobile-friendly library layout, search, sample entries
-- [x] Disabled host pairing and game launch actions
-- [x] Architecture and security documentation
-- [ ] Deploy to GitHub Pages
+Follow [AGENTS.md](AGENTS.md) for architecture, security, costs and implementation rules.
 
-## v0.2 — host discovery
-- [ ] Select Windows host implementation language and installer format
-- [ ] Implement read-only installed game discovery
-- [ ] Implement authenticated local status API
-- [ ] Pairing and revocation flow; no exposed secrets
+## V0.1 — Static library (implemented; verification pending)
+- [ ] Browser-verify implemented library, covers, search, filters, sorting, details and favorites.
+- [ ] Show honest disconnected/demo status; verify GitHub Pages deployment.
 
-## v0.3 — authorized game launching
-- [ ] Launch only explicitly approved installed titles
-- [ ] Show game state and errors; prevent arbitrary command execution
+## V0.2 — Windows connector
+- [ ] Implement authorized local host service, pairing and online/offline status.
+- [ ] Validate browser HTTPS and local-network compatibility.
 
-## v0.4 — gameplay streaming proof of concept
-- [ ] Evaluate browser-compatible open-source streaming host/client options and licensing
-- [ ] Establish protected signaling, WebRTC video/audio and latency measurements
-- [ ] Deliver keyboard/mouse input with deliberate focus and explicit exit controls
+## V0.3 — Steam integration
+- [ ] Synchronize owned games, covers, descriptions, installation status and playtime.
+- [ ] Implement explicitly authorized launching and session status.
 
-## v0.5 / v1.0 — polish and optional remote access
-- [ ] Controller input, touch UX and bitrate/quality settings
-- [ ] Network troubleshooting, authentication review and session management
-- [ ] Test remote access without directly exposing an unprotected host port
+## V0.4 — Streaming
+- [ ] Evaluate Sunshine and Moonlight WebRTC Web compatibility and licensing.
+- [ ] Implement and test LAN video/audio streaming with GPU encoding and WebRTC.
+
+## V0.5 — Input
+- [ ] Keyboard, mouse and Gamepad API controller support; release inputs on disconnect.
+
+## V0.6 — Mobile
+- [ ] Responsive phone/tablet streaming interface and touch controls.
+
+## V0.7 — Settings
+- [ ] Resolution, FPS and bitrate controls; save non-sensitive preferences locally.
+
+## V1.0 — Remote access
+- [ ] Secure authenticated remote networking, revocable pairing and encrypted sessions.
+- [ ] Verify security, reliability, latency and any relay costs before release.
+
+Target: $0/month LAN hosting, excluding electricity. No public credentials or unauthenticated host control. Check items only after verification.

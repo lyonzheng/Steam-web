@@ -2,7 +2,7 @@
 
 A planned self-hosted game streaming portal for games installed on your own Windows PC, with a static browser frontend suitable for GitHub Pages.
 
-> **Status: v0.1 scaffold.** The current site is a static demo. It does not log into Steam, discover games, launch games, or stream gameplay.
+> **Status: v0.1 static library implemented; browser verification pending.** The current site is a static demo. It does not log into Steam, discover games, launch games, or stream gameplay.
 
 ## Architecture
 
@@ -22,7 +22,7 @@ The frontend can be hosted statically, but live streaming requires an always-on 
 
 1. Clone the repository.
 2. Open `index.html` in a browser, or serve it locally (`python -m http.server 8000`).
-3. The initial UI displays sample cards only. The **Connect host** and **Play** controls are intentionally disabled until a secure backend exists.
+3. The UI includes eight sample titles, cover art with fallback, search, genre and status filters, sorting, grid/list views, details and locally saved favorites. Installation and playtime are fictional demo values. The **Connect host** and **Play** controls are intentionally disabled until a secure backend exists.
 4. To publish via GitHub Pages, enable **Settings → Pages → Deploy from a branch → main / (root)**.
 
 ## Project layout
