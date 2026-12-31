@@ -10,11 +10,11 @@ Follow [AGENTS.md](AGENTS.md) for architecture, security, costs and implementati
 - [x] Replace batch and localhost workflow with visible desktop app and public-site presence UI.
 - [x] Add owner-scoped database schema, HTTPS client and expiring heartbeat status.
 - [x] Python unit tests and JavaScript connector assertions pass locally.
-- [ ] Confirm CI mocked Chromium mobile/library/host-dashboard smoke tests.
+- [x] CI mocked Chromium mobile/library/host-dashboard smoke tests passed (run 53031566880).
 - [ ] Verify owner-supplied backend configuration and two-account RLS isolation.
 - [x] GitHub Actions Windows executable build and artifact upload succeeded (run 53023060635); Windows unit tests passed.
 - [ ] Test the packaged executable on a real Windows PC and verify Windows/iPhone discovery.
-- [ ] Verify installer build and offline packaged-app test in CI.
+- [x] Installer compilation, offline packaged-app smoke test and artifact upload passed (run 53031566880).
 - [ ] Verify approved optional visible sign-in startup, install/uninstall and removal on a real Windows PC.
 - [x] Keep sharing credentials memory-only; require explicit sign-in and consent each time.
 - [ ] Review and implement separate device approval/revocation before future control features.

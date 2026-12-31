@@ -2,7 +2,7 @@
 
 A planned self-hosted game streaming portal for games installed on your own Windows PC, with a static browser frontend suitable for GitHub Pages.
 
-> **Status: v0.2 cross-device presence preview.** The library is still sample data. The Windows host and public website support account-scoped status once an authorized backend is configured. The portable Windows package built successfully; the installer and expanded browser smoke tests are in development. Real-device execution, backend configuration, and cross-device testing are pending. No game launching or streaming.
+> **Status: v0.2 cross-device presence preview.** The library is still sample data. The Windows host and public website support account-scoped status once an authorized backend is configured. The portable Windows package, installer and mocked browser smoke tests have passed in CI. Real-device execution, backend configuration, and cross-device testing are pending. No game launching or streaming.
 
 ## Architecture
 
