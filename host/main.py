@@ -11,11 +11,12 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 import psutil
-from cloud import CloudClient
+from cloud import CloudClient, load_config
 
 ROOT = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "cloud-config.json"
 WEBSITE = "https://lyonzheng.github.io/Steam-web/"
+SETUP_GUIDE = "https://github.com/lyonzheng/Steam-web/blob/main/backend/README.md"
 
 
 def host_id():
@@ -53,8 +54,8 @@ class HostApp:
     def __init__(self, root):
         self.root = root
         root.title("Steam Web Host — v0.2 preview")
-        root.geometry("520x470")
-        root.minsize(460, 430)
+        root.geometry("550x525")
+        root.minsize(480, 490)
         self.client = None
         self.device = host_id()
         self.sharing = False
@@ -62,11 +63,16 @@ class HostApp:
         self.closing = False
         self.job = None
         self.results = queue.Queue()
+        self.configuration_error = None
+        try:
+            load_config(CONFIG)
+        except ValueError as exc:
+            self.configuration_error = str(exc)
         frame = ttk.Frame(root, padding=22)
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="Steam Web Host", font=("Segoe UI", 22, "bold")).pack(anchor="w")
         ttk.Label(frame, text="Read-only PC status • No remote game controls").pack(anchor="w", pady=(4, 14))
-        self.status = tk.StringVar(value="Not sharing")
+        self.status = tk.StringVar(value=self.configuration_error or "Not sharing • Sign in to begin")
         ttk.Label(frame, textvariable=self.status, wraplength=470, font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=(0, 12))
         self.entries = {}
         for name, default, mask in [("Host label", "Gaming PC", ""), ("Account email", "", ""), ("Password", "", "*")]:
@@ -85,9 +91,13 @@ class HostApp:
         self.start.pack(side="left")
         self.stop = ttk.Button(actions, text="Stop sharing", command=self.stop_share, state="disabled")
         self.stop.pack(side="left", padx=8)
-        ttk.Button(frame, text="Open Steam Web", command=self.open_web).pack(anchor="w", pady=5)
+        links = ttk.Frame(frame)
+        links.pack(anchor="w", pady=5)
+        ttk.Button(links, text="Open Steam Web", command=self.open_web).pack(side="left")
+        ttk.Button(links, text="Setup guide", command=self.open_setup).pack(side="left", padx=8)
         ttk.Label(frame, text="Shares name, CPU/RAM usage and Steam availability only.\nClosing this app stops sharing. No account credentials are saved.",
                   wraplength=470).pack(anchor="w", pady=(8, 0))
+        self.set_controls()
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.after(100, self.drain)
 
@@ -95,12 +105,17 @@ class HostApp:
         import webbrowser
         webbrowser.open(WEBSITE)
 
+    def open_setup(self):
+        import webbrowser
+        webbrowser.open(SETUP_GUIDE)
+
     def set_controls(self):
-        self.start.config(state="disabled" if self.busy or self.sharing else "normal")
+        blocked = self.busy or self.sharing or bool(self.configuration_error)
+        self.start.config(state="disabled" if blocked else "normal")
         self.stop.config(state="normal" if self.sharing and not self.busy else "disabled")
-        self.permission.config(state="disabled" if self.busy or self.sharing else "normal")
+        self.permission.config(state="disabled" if blocked else "normal")
         for entry in self.entries.values():
-            entry.config(state="disabled" if self.busy or self.sharing else "normal")
+            entry.config(state="disabled" if blocked else "normal")
 
     def run(self, task, callback):
         self.busy = True
@@ -130,6 +145,9 @@ class HostApp:
         self.root.after(100, self.drain)
 
     def start_share(self):
+        if self.configuration_error:
+            self.status.set(self.configuration_error)
+            return
         if not self.consent.get():
             messagebox.showinfo("Permission required", "Confirm authorization before sharing.")
             return
@@ -207,6 +225,14 @@ class HostApp:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test"]:
+        # Offline check used by the build workflow. Never sign in or publish status.
+        data = json.loads(CONFIG.read_text(encoding="utf-8"))
+        if data != {"url": "", "publishableKey": ""}:
+            load_config(CONFIG)
+        steam_status()
+        psutil.virtual_memory()
+        sys.exit(0)
     root = tk.Tk()
     HostApp(root)
     root.mainloop()

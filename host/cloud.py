@@ -8,12 +8,17 @@ from pathlib import Path
 
 
 def load_config(path):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    url = data.get("url", "").rstrip("/")
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        raise ValueError("Cloud configuration is missing or unreadable.") from None
+    if not isinstance(data, dict):
+        raise ValueError("Cloud configuration has an invalid format.")
+    url = data.get("url", "")
     key = data.get("publishableKey", "")
-    if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", url):
+    if not isinstance(url, str) or not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", url):
         raise ValueError("Configure the project's HTTPS Supabase URL first.")
-    if not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", key):
+    if not isinstance(key, str) or not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", key):
         raise ValueError("Use a Supabase publishable key, not a secret key.")
     return url, key
 

@@ -30,6 +30,18 @@ class CloudTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_config(self.config)
 
+    def test_malformed_missing_and_non_string_config(self):
+        for data in [None, [], {"url": 45}, {"url": "https://example.supabase.co", "publishableKey": []}]:
+            self.config.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                load_config(self.config)
+        self.config.write_text("not JSON")
+        with self.assertRaises(ValueError):
+            load_config(self.config)
+        self.config.unlink()
+        with self.assertRaises(ValueError):
+            load_config(self.config)
+
     def test_session_and_scoped_payload(self):
         client = CloudClient(self.config)
         fake = {"access_token":"access", "refresh_token":"refresh", "user":{"id":"user"},"expires_in":3600}

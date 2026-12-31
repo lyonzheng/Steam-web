@@ -7,12 +7,19 @@ on:
       - host/**
       - cloud-config.json
       - .github/workflows/build-host.yml
+      - tests/**
+      - js/**
+      - css/**
+      - index.html
 permissions:
   contents: read
+concurrency:
+  group: steam-web-host-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,12 +27,31 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r host/build-requirements.txt
       - run: python -m unittest discover -s host/tests -v
+      - run: node tests/connector.test.js
+      - name: Mocked browser tests
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python tests/browser_smoke.py
       - run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name SteamWebHost host/main.py
       - run: Copy-Item cloud-config.json dist/cloud-config.json
+      - name: Frozen executable offline smoke test
+        run: |
+          $p = Start-Process -FilePath "$PWD/dist/SteamWebHost.exe" -ArgumentList "--self-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+      - name: Compile Windows installer
+        run: |
+          $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          $compiler = if ($iscc) { $iscc.Source } else { "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $compiler)) { throw "Inno Setup compiler not installed" }
+          & $compiler /Q "host/installer/SteamWebHost.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "dist/SteamWebHost-Setup.exe")) { throw "Missing installer" }
       - uses: actions/upload-artifact@v4
         with:
           name: SteamWebHost-Windows
           path: |
             dist/SteamWebHost.exe
+            dist/SteamWebHost-Setup.exe
             dist/cloud-config.json
           if-no-files-found: error

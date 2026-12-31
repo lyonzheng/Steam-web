@@ -2,7 +2,7 @@
 
 A planned self-hosted game streaming portal for games installed on your own Windows PC, with a static browser frontend suitable for GitHub Pages.
 
-> **Status: v0.2 cross-device presence preview.** The library is still sample data. The Windows host and public website support account-scoped status once an authorized backend is configured. The Windows package builds successfully. Real-device execution, backend configuration, and cross-device testing are pending. No game launching or streaming.
+> **Status: v0.2 cross-device presence preview.** The library is still sample data. The Windows host and public website support account-scoped status once an authorized backend is configured. The portable Windows package built successfully; the installer and expanded browser smoke tests are in development. Real-device execution, backend configuration, and cross-device testing are pending. No game launching or streaming.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ The frontend can be hosted statically, but live streaming requires an always-on 
 
 1. Clone the repository.
 2. Open `index.html` in a browser, or serve it locally (`python -m http.server 8000`).
-3. The UI includes eight sample titles, cover art with fallback, search, genre and status filters, sorting, grid/list views, details and locally saved favorites. Installation and playtime are fictional demo values. Play remains disabled. See [backend setup](backend/README.md) and [Windows host](host/README.md) for cross-device status; no localhost dashboard or batch files are required.
+3. The UI includes eight sample titles, cover art with fallback, search, genre and status filters, sorting, grid/list views, details and locally saved favorites. Installation and playtime are fictional demo values. Play remains disabled. See [backend setup](backend/README.md) and [Windows host](host/README.md) for cross-device status; no localhost dashboard or batch files are required. The optional installer startup setting opens a visible window and never authorizes sharing by itself.
 4. To publish via GitHub Pages, enable **Settings → Pages → Deploy from a branch → main / (root)**.
 
 ## Project layout
