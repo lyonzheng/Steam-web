@@ -14,6 +14,7 @@ Follow [AGENTS.md](../AGENTS.md) for architecture, security, costs and implement
 - [x] Apply the Supabase presence schema, disable public sign-ups, and commit the public client configuration.
 - [x] Verify GitHub Pages serves the configured Supabase URL and publishable key.
 - [x] Verify the Supabase Data API integration is installed and automatic table exposure is disabled.
+- [x] Verify presence-table RLS and confirm anonymous reads are denied by the live Data API.
 - [ ] Verify authenticated access to the presence table and two-account RLS isolation.
 - [x] GitHub Actions Windows executable build and artifact upload succeeded (run 53023060635); Windows unit tests passed.
 - [x] Verify the configured Windows build passed tests, installer compilation and artifact upload ([run 53036924322](https://github.com/lyonzheng/Steam-web/actions/runs/53036924322)).
