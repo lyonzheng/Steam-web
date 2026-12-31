@@ -16,6 +16,7 @@ Follow [AGENTS.md](../AGENTS.md) for architecture, security, costs and implement
 - [x] Verify the Supabase Data API integration is installed and automatic table exposure is disabled.
 - [ ] Verify authenticated access to the presence table and two-account RLS isolation.
 - [x] GitHub Actions Windows executable build and artifact upload succeeded (run 53023060635); Windows unit tests passed.
+- [x] Verify the configured Windows build passed tests, installer compilation and artifact upload ([run 53036924322](https://github.com/lyonzheng/Steam-web/actions/runs/53036924322)).
 - [ ] Test the packaged executable on a real Windows PC and verify Windows/iPhone discovery.
 - [x] Installer compilation, offline packaged-app smoke test and artifact upload passed (run 53031566880).
 - [ ] Verify approved optional visible sign-in startup, install/uninstall and removal on a real Windows PC.
