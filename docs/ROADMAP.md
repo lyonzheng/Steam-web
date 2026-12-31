@@ -1,15 +1,20 @@
 # Roadmap
 
-Follow [AGENTS.md](AGENTS.md) for architecture, security, costs and implementation rules.
+Follow [AGENTS.md](../AGENTS.md) for architecture, security, costs and implementation rules.
 
 ## V0.1 — Static library (implemented; verification pending)
 - [ ] Browser-verify implemented library, covers, search, filters, sorting, details and favorites.
 - [ ] Show honest disconnected/demo status; verify GitHub Pages deployment.
 
-## V0.2 — Windows connector (loopback foundation implemented; untested)
-- [ ] Verify loopback startup, console pairing, authenticated status and disconnect on Windows.
-- [ ] Implement authorized local host service, pairing and online/offline status.
-- [ ] Validate browser HTTPS and local-network compatibility.
+## V0.2 — Cross-device Windows host (preview implemented)
+- [x] Replace batch and localhost workflow with visible desktop app and public-site presence UI.
+- [x] Add owner-scoped database schema, HTTPS client and expiring heartbeat status.
+- [x] Python unit tests and JavaScript connector assertions pass locally.
+- [ ] Run the mocked Chromium smoke test (browser executable unavailable in the development environment).
+- [ ] Verify owner-supplied backend configuration and two-account RLS isolation.
+- [ ] Build/test the packaged Windows executable and verify Windows/iPhone browser discovery.
+- [ ] Add approved, reversible visible Windows sign-in startup and installer; securely handle session persistence.
+- [ ] Review and implement separate device approval/revocation before future control features.
 
 ## V0.3 — Steam integration
 - [ ] Synchronize owned games, covers, descriptions, installation status and playtime.

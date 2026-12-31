@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const { validCloudConfig, isHostOnline } = require('../js/connector.js');
+assert.equal(validCloudConfig({url:'https://example.supabase.co',publishableKey:'sb_publishable_example'}),true);
+assert.equal(validCloudConfig({url:'https://example.supabase.co.evil.invalid',publishableKey:'sb_publishable_example'}),false);
+assert.equal(validCloudConfig({url:'https://example.supabase.co',publishableKey:'sb_secret_example'}),false);
+const now = Date.now();
+const fresh = { sharing:true,last_seen:new Date(now-15000).toISOString() };
+assert.equal(isHostOnline(fresh,now),true);
+assert.equal(isHostOnline({...fresh,sharing:false},now),false);
+assert.equal(isHostOnline({...fresh,last_seen:new Date(now-61000).toISOString()},now),false);
+assert.equal(isHostOnline({...fresh,last_seen:'invalid'},now),false);
+assert.equal(isHostOnline({...fresh,last_seen:new Date(now+60000).toISOString()},now),false);
+console.log('8 connector assertions passed');

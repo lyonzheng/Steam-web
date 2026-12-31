@@ -9,7 +9,7 @@ Use Steam Web API for owned library where authorized; synchronize covers, descri
 
 ## Roadmap (authoritative)
 - V0.1: Static Steam-style game library.
-- V0.2: Local Windows connector.
+- V0.2: Standalone visible Windows connector, account-based host discovery from the public website; no batch files or localhost dashboard. Use explicit consent and approved startup only.
 - V0.3: Steam library synchronization and launching.
 - V0.4: Live video and audio streaming.
 - V0.5: Keyboard, mouse and controller support.
@@ -22,3 +22,6 @@ LAN first; target $0/month hosting (GitHub Pages, open-source streaming software
 
 ## Agent workflow
 Read TODO.md and existing code before changes. Follow phase order unless owner directs otherwise. Keep relative asset paths compatible with GitHub Pages. Clearly distinguish mock features from working integrations. Test each phase and update TODO.md and docs/ROADMAP.md with verified progress; do not mark untested features complete.
+
+## V0.2 revised implementation
+Use account-scoped HTTPS presence through an authorized Supabase project. Do not open inbound ports or expose local APIs. Keep cloud configuration empty until the owner configures it, never include elevated keys. Build a visible Windows executable; optional startup must be explicit, revocable and approved by the device owner. There is no remote game/input control in V0.2. Never bypass network, account or device restrictions.
