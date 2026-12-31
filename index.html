@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="A static starter for a self-hosted Steam game streaming web portal.">
+  <title>Steam Web Stream — Prototype</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Steam Web Stream home"><span class="brand-mark">S</span><span>Steam Web Stream</span></a>
+    <span class="status"><span class="dot" aria-hidden="true"></span>Host disconnected</span>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">PROJECT PROTOTYPE · V0.1</div>
+      <h1 id="hero-title">Your PC. Your games.<br>One web portal.</h1>
+      <p>A future browser interface for streaming games installed on your own Windows PC. Currently a frontend-only demo.</p>
+      <button type="button" disabled title="Requires a secure Windows host connector">Connect host — coming soon</button>
+    </section>
+    <section aria-labelledby="library-title" class="library">
+      <div class="section-title"><div><h2 id="library-title">Game library</h2><p>Demo entries — no Steam account is connected.</p></div><span id="count" class="count"></span></div>
+      <label class="search-label" for="search">Search games</label>
+      <input id="search" type="search" placeholder="Search demo library…" autocomplete="off">
+      <div id="games" class="grid" aria-live="polite"></div>
+    </section>
+    <footer>This is a local-first prototype. No gameplay is streamed and no Steam credentials are collected.</footer>
+  </main>
+</body>
+</html>
