@@ -1,0 +1,21 @@
+name: Test live Supabase presence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  presence:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    env:
+      OWNER_EMAIL: ${{ secrets.STEAM_WEB_TEST_OWNER_EMAIL }}
+      OWNER_PASSWORD: ${{ secrets.STEAM_WEB_TEST_OWNER_PASSWORD }}
+      OTHER_EMAIL: ${{ secrets.STEAM_WEB_TEST_OTHER_EMAIL }}
+      OTHER_PASSWORD: ${{ secrets.STEAM_WEB_TEST_OTHER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check live discovery and account isolation
+        run: python tests/live_presence.py
