@@ -22,3 +22,5 @@ function render(){const items=selectGames($('search').value,$('genre').value,fil
 for(const genre of [...new Set(games.map(g=>g.genre))].sort()){const o=el('option','',genre);o.value=genre;$('genre').append(o);}
 for(const b of document.querySelectorAll('[data-filter]'))b.addEventListener('click',()=>{filter=b.dataset.filter;for(const other of document.querySelectorAll('[data-filter]'))other.setAttribute('aria-pressed',String(other===b));render();});
 $('search').addEventListener('input',render);$('genre').addEventListener('change',render);$('sort').addEventListener('change',render);$('view').addEventListener('click',()=>{list=!list;$('view').textContent=list?'Grid view':'List view';$('view').setAttribute('aria-pressed',String(list));render();});$('close').addEventListener('click',()=>$('detail').close());render();
+// Update the footer using the visitor's calendar year.
+(() => { const refresh = () => document.querySelectorAll('[data-copyright-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); }); refresh(); window.addEventListener('focus', refresh); setInterval(refresh, 60000); })();
