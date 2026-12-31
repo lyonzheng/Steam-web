@@ -2,7 +2,7 @@
 
 A planned self-hosted game streaming portal for games installed on your own Windows PC, with a static browser frontend suitable for GitHub Pages.
 
-> **Status: v0.2 cross-device presence preview.** The library is still sample data. The Windows host and public website support account-scoped status once an authorized backend is configured. The portable Windows package, installer and mocked browser smoke tests have passed in CI. Real-device execution, backend configuration, and cross-device testing are pending. No game launching or streaming.
+> **Status: v0.2 cross-device presence preview.** The library is still sample data. The Windows host and public website support account-scoped status once an authorized backend is configured. The portable Windows package, installer and mocked browser smoke tests have passed in CI. The Supabase presence schema and publishable configuration are in place. Real-device execution, cross-device discovery, and two-account isolation testing are pending. No game launching or streaming.
 
 ## Architecture
 
@@ -31,7 +31,7 @@ The frontend can be hosted statically, but live streaming requires an always-on 
 - `js/app.js` — demo library data and UI rendering.
 - `host/README.md` — Windows host application and packaging instructions.
 - `backend/schema.sql` — authenticated presence schema and row-level security.
-- `cloud-config.json` — public backend configuration (empty until configured).
+- `cloud-config.json` — public Supabase URL and publishable key.
 - `docs/ROADMAP.md` — staged plan and acceptance criteria.
 - `docs/SECURITY.md` — authentication and network safeguards.
 - `.gitignore` — excludes secrets and host artifacts.
